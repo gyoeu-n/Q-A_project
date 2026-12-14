@@ -1,4 +1,3 @@
-# Python code to preprocess and embed documents
 import psycopg
 
 # Connect to PostgreSQL database
@@ -20,7 +19,7 @@ def get_db_connection():
     )
 conn = get_db_connection()
 cur = conn.cursor()
-# Fetch extensions that are similar to pgvector based on their descriptions
+
 query = """
 WITH pgv AS (
     SELECT embedding
@@ -34,6 +33,5 @@ SELECT title, content
  WHERE embedding <-> (SELECT embedding FROM pgv) < 0.7;"""
 cur.execute(query)
 
-# Fetch results
 results = cur.fetchall()
 print(len(results))

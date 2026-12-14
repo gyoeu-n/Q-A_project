@@ -76,10 +76,8 @@ SELECT title, content
  WHERE embedding <-> (SELECT embedding FROM pgv) < 0.5;"""
         cur.execute(query)
 
-# Fetch results
         results = cur.fetchall()
 
-# Print results in a nice format
         for doc_title, doc_content in results:
             print(f"Document title: {doc_title}")
             print(f"Document text: {doc_content}")
@@ -87,7 +85,6 @@ SELECT title, content
 
     
 
-# Commit and close the database connection
 # conn.commit()
 #         return {"message": "Vector added successfully", "id": cur.fetchone()[0]}
     except Exception as e:

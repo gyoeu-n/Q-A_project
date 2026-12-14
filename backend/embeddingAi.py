@@ -14,7 +14,6 @@ api_key = os.getenv("OPENAI_API_KEY")
 clinet = OpenAI(api_key=api_key)
 
 
-# Pick the embedding model
 model_id = "text-embedding-ada-002"
 
 DB_HOST = "localhost"   # @param {type : "string"}
