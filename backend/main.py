@@ -1,12 +1,13 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-import psycopg2
+import psycopg
 import openai
 from typing import List
 import uvicorn
 from dotenv import load_dotenv
 import os
 from glob import glob
+import query
 
 #openai api키 가져오기
 load_dotenv()
@@ -25,7 +26,7 @@ DB_PASSWORD = "project" # @param {type : "string"}
 
 # postgreSQL 연결 위한 함수
 def get_db_connection():
-    return psycopg2.connect(
+    return psycopg.connect(
         host = DB_HOST, 
         port = DB_PORT,
         database = DB_NAME,
@@ -36,6 +37,7 @@ def get_db_connection():
 class TextData(BaseModel):
     content: str
     use_openai: bool = True
+    query : str
 
 @app.get("/")
 
@@ -64,6 +66,10 @@ def add_text(data: TextData):
         conn.commit()
 
     conn.commit()
+
+    cur.execute(query.query)
+    results = cur.fetchall()
+    return {"query" : content}
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="127.0.0.1", reload=True)

@@ -1,4 +1,5 @@
 import psycopg
+import main1
 
 # Connect to PostgreSQL database
 DB_HOST = "localhost"   # @param {type : "string"}
@@ -17,21 +18,21 @@ def get_db_connection():
         user = DB_USER,
         password = DB_PASSWORD,
     )
-conn = get_db_connection()
-cur = conn.cursor()
+#conn = get_db_connection()
+#cur = conn.cursor()
 
 query = """
 WITH pgv AS (
     SELECT embedding
       FROM document_embeddings JOIN documents USING (id)
-     WHERE content LIKE '%파이썬%'
+     WHERE content LIKE %s
      LIMIT 1
 )
 SELECT title, content
   FROM document_embeddings
   JOIN documents USING (id)
- WHERE embedding <-> (SELECT embedding FROM pgv) < 0.7;"""
-cur.execute(query)
+ WHERE embedding <-> (SELECT embedding FROM pgv) < 0.3;""", (main1.TextData)
+#cur.execute(query)
 
-results = cur.fetchall()
-print(len(results))
+#results = cur.fetchall()
+#print((results))
