@@ -1,10 +1,18 @@
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
-import chain
+import uvicorn
+import query
 
 app = FastAPI()
-templates = Jinja2Templates(directory="backend")
 
-@app.get("/Q&A")
-async def Qusteion(qustion : Request):
-    return templates.TemplateResponse({qustion})
+
+@app.get("/")
+def home():
+    return{"Hello" : "GET"}
+ 
+@app.post("/Q&A")
+def Qusteion(Qusteion : str):
+    return {"Hello" : "POST", "Qusteion" : Qusteion}
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", reload=True)
