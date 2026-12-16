@@ -39,19 +39,21 @@ def qu(question: TextData):
     query = """
     WITH pgv AS (
         SELECT embedding
-        FROM faq
-        WHERE content LIKE %s
+        FROM chunk_table
+        WHERE title LIKE %s
         LIMIT 1
     )
-    SELECT title, content
-    FROM faq
+    SELECT title, chunk_content
+    FROM chunk_table
     WHERE embedding <-> (SELECT embedding FROM pgv) < 0.3;
     """
     question = (f"%{question.question}%",)
     cur.execute(query, question)
     result = cur.fetchall()
-
-    return {"result" : result}
+    contents = []
+    for i in result:
+        contents.append(i[1])
+    return contents
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="127.0.0.1", reload=True)
