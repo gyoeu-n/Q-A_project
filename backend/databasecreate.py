@@ -1,17 +1,12 @@
 ﻿# 파일 벡터에 적재하기 위한 파일
 import os
-os.environ["PGCLIENTENCODING"] = "UTF8"
-from pydantic import BaseModel, ConfigDict  # 데이터 컴증 및 직렬화 수행을 위한 라이브러리
-from sqlalchemy import Column, Integer, String, Text
-from pgvector.sqlalchemy import Vector
-from sqlalchemy.orm import declarative_base
+os.environ["PGCLIENTENCODING"] = "UTF8"  # 데이터 컴증 및 직렬화 수행을 위한 라이브러리
 import psycopg
 from dotenv import load_dotenv
 from glob import glob
 import re
 from openai import OpenAI
 
-Base = declarative_base()
 load_dotenv()
 
 api_key = os.getenv("OPENAI_API_KEY")
@@ -33,28 +28,6 @@ cur=conn.cursor()
 
 
 if __name__ == "__main__":
-        
-    # 데이터를 DB에 저장할 때 사용되는 클래스
-    class textVectorCreate(BaseModel):
-        title: str
-        content: str
-
-    # DB에 저장된 내용을 사용자의 요청에 의해 꺼내올 때 사용되는 클래스
-    class textVectorResponse(BaseModel):
-        id: int
-        title: str
-        content: str
-
-        model_config = ConfigDict(from_attributes=True)
-
-    # 속성을 DB 테이블의 열로 정의
-    class FAQ(Base):
-        __tablename__ = "faq"
-
-        id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-        title = Column(String, nullable=False)
-        content = Column(Text, nullable=False)
-        embedding = Column(Vector(1536), nullable=False)
 
     # titile과 content 나누기 위한 함수
     def parse(text: str):
